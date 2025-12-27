@@ -11,9 +11,13 @@ async function getAllEquipment(req, res) {
       SELECT 
         e.*,
         u.name as owner_name,
-        u.email as owner_email
+        u.email as owner_email,
+        t.name as technician_name,
+        w.name as work_center_name
       FROM equipment e
       LEFT JOIN users u ON e.owner_employee_id = u.id
+      LEFT JOIN users t ON e.technician_id = t.id
+      LEFT JOIN work_centers w ON e.work_center_id = w.id
       WHERE 1=1
     `;
     const params = [];
@@ -29,8 +33,8 @@ async function getAllEquipment(req, res) {
     }
 
     if (search) {
-      query += ' AND (e.name LIKE ? OR e.serial_no LIKE ? OR e.location LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+      query += ' AND (e.name LIKE ? OR e.serial_no LIKE ? OR e.location LIKE ? OR u.name LIKE ? OR e.category LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
     }
 
     query += ' ORDER BY e.health_percent ASC, e.name ASC';
@@ -61,9 +65,13 @@ async function getEquipmentById(req, res) {
       SELECT 
         e.*,
         u.name as owner_name,
-        u.email as owner_email
+        u.email as owner_email,
+        t.name as technician_name,
+        w.name as work_center_name
       FROM equipment e
       LEFT JOIN users u ON e.owner_employee_id = u.id
+      LEFT JOIN users t ON e.technician_id = t.id
+      LEFT JOIN work_centers w ON e.work_center_id = w.id
       WHERE e.id = ?
     `, [id]);
 
@@ -94,14 +102,19 @@ async function createEquipment(req, res) {
   try {
     const {
       name,
+      category,
       type,
       owner_department,
       owner_employee_id,
+      technician_id,
       location,
       serial_no,
       vendor,
       warranty_start,
       warranty_end,
+      assigned_date,
+      work_center_id,
+      company,
       health_percent,
       attachments_metadata
     } = req.body;
@@ -127,26 +140,36 @@ async function createEquipment(req, res) {
 
     const result = await runQuery(`
       INSERT INTO equipment (
-        name, type, owner_department, owner_employee_id, location,
-        serial_no, vendor, warranty_start, warranty_end, health_percent,
-        attachments_metadata
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        name, category, type, owner_department, owner_employee_id, technician_id, location,
+        serial_no, vendor, warranty_start, warranty_end, assigned_date, work_center_id,
+        company, health_percent, attachments_metadata
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       name,
+      category || null,
       type || 'other',
       owner_department || null,
       owner_employee_id || null,
+      technician_id || null,
       location || null,
       serial_no || null,
       vendor || null,
       warranty_start || null,
       warranty_end || null,
+      assigned_date || null,
+      work_center_id || null,
+      company || null,
       health_percent !== undefined ? health_percent : 100,
       attachments_metadata || null
     ]);
 
     const newEquipment = await getOne(
-      'SELECT * FROM equipment WHERE id = ?',
+      `SELECT e.*, u.name as owner_name, u.email as owner_email, t.name as technician_name, w.name as work_center_name
+       FROM equipment e
+       LEFT JOIN users u ON e.owner_employee_id = u.id
+       LEFT JOIN users t ON e.technician_id = t.id
+       LEFT JOIN work_centers w ON e.work_center_id = w.id
+       WHERE e.id = ?`,
       [result.lastID]
     );
 
@@ -172,14 +195,19 @@ async function updateEquipment(req, res) {
     const { id } = req.params;
     const {
       name,
+      category,
       type,
       owner_department,
       owner_employee_id,
+      technician_id,
       location,
       serial_no,
       vendor,
       warranty_start,
       warranty_end,
+      assigned_date,
+      work_center_id,
+      company,
       health_percent,
       attachments_metadata
     } = req.body;
@@ -215,6 +243,10 @@ async function updateEquipment(req, res) {
       updates.push('name = ?');
       params.push(name);
     }
+    if (category !== undefined) {
+      updates.push('category = ?');
+      params.push(category);
+    }
     if (type !== undefined) {
       updates.push('type = ?');
       params.push(type);
@@ -226,6 +258,10 @@ async function updateEquipment(req, res) {
     if (owner_employee_id !== undefined) {
       updates.push('owner_employee_id = ?');
       params.push(owner_employee_id);
+    }
+    if (technician_id !== undefined) {
+      updates.push('technician_id = ?');
+      params.push(technician_id);
     }
     if (location !== undefined) {
       updates.push('location = ?');
@@ -247,6 +283,18 @@ async function updateEquipment(req, res) {
       updates.push('warranty_end = ?');
       params.push(warranty_end);
     }
+    if (assigned_date !== undefined) {
+      updates.push('assigned_date = ?');
+      params.push(assigned_date);
+    }
+    if (work_center_id !== undefined) {
+      updates.push('work_center_id = ?');
+      params.push(work_center_id);
+    }
+    if (company !== undefined) {
+      updates.push('company = ?');
+      params.push(company);
+    }
     if (health_percent !== undefined) {
       updates.push('health_percent = ?');
       params.push(health_percent);
@@ -264,7 +312,15 @@ async function updateEquipment(req, res) {
       params
     );
 
-    const updated = await getOne('SELECT * FROM equipment WHERE id = ?', [id]);
+    const updated = await getOne(
+      `SELECT e.*, u.name as owner_name, u.email as owner_email, t.name as technician_name, w.name as work_center_name
+       FROM equipment e
+       LEFT JOIN users u ON e.owner_employee_id = u.id
+       LEFT JOIN users t ON e.technician_id = t.id
+       LEFT JOIN work_centers w ON e.work_center_id = w.id
+       WHERE e.id = ?`,
+      [id]
+    );
 
     res.json({
       success: true,

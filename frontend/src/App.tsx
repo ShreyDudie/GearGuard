@@ -3,6 +3,10 @@ import { LandingPage } from '@/components/landing';
 import { LoginPage, RegisterPage, ForgotPasswordPage } from '@/components/auth';
 import { ProtectedRoute, PublicRoute } from '@/components/auth/ProtectedRoute';
 import { Dashboard } from '@/components/dashboard';
+import { RequestsList, RequestForm } from '@/components/requests';
+import { WorkCentersList, WorkCenterForm } from '@/components/workcenters';
+import { EquipmentList, EquipmentForm } from '@/components/equipment';
+import { MaintenanceCalendar } from '@/components/calendar';
 
 export default function App() {
     return (
@@ -30,6 +34,86 @@ export default function App() {
                 element={
                     <ProtectedRoute>
                         <Dashboard />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/requests" 
+                element={
+                    <ProtectedRoute>
+                        <RequestsList />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/requests/new" 
+                element={
+                    <ProtectedRoute>
+                        <RequestForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/requests/:id" 
+                element={
+                    <ProtectedRoute>
+                        <RequestForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/work-centers" 
+                element={
+                    <ProtectedRoute>
+                        <WorkCentersList />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/work-centers/new" 
+                element={
+                    <ProtectedRoute>
+                        <WorkCenterForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/work-centers/:id" 
+                element={
+                    <ProtectedRoute>
+                        <WorkCenterForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/equipment" 
+                element={
+                    <ProtectedRoute>
+                        <EquipmentList />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/equipment/new" 
+                element={
+                    <ProtectedRoute>
+                        <EquipmentForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/equipment/:id" 
+                element={
+                    <ProtectedRoute>
+                        <EquipmentForm />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/calendar" 
+                element={
+                    <ProtectedRoute>
+                        <MaintenanceCalendar />
                     </ProtectedRoute>
                 } 
             />

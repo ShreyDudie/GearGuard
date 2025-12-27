@@ -6,11 +6,15 @@ const {
   getRequestById,
   createRequest,
   updateRequest,
-  deleteRequest
+  deleteRequest,
+  getScheduledRequests
 } = require('../controllers/requests.controller');
 
 // All routes require authentication
 router.use(authenticateToken);
+
+// GET /api/requests/scheduled - Get scheduled requests for calendar
+router.get('/scheduled', getScheduledRequests);
 
 // GET /api/requests - Get all requests with optional filters
 router.get('/', getAllRequests);

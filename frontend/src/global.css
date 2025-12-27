@@ -259,6 +259,106 @@
   overflow: hidden;
 }
 
+/* FullCalendar Customization */
+.fc {
+  font-family: 'Lexend', system-ui, sans-serif;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.fc .fc-button {
+  background-color: #fff;
+  border: 2px solid #e5e7eb;
+  color: #374151;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.fc .fc-button:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background-color: #1f2937;
+  border-color: #1f2937;
+  color: #fff;
+}
+
+.fc .fc-button-primary:focus {
+  box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.3);
+}
+
+.fc .fc-col-header-cell {
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+  padding: 0.75rem 0;
+}
+
+.fc .fc-col-header-cell-cushion {
+  font-weight: 600;
+  color: #374151;
+}
+
+.fc .fc-daygrid-day-number,
+.fc .fc-timegrid-slot-label-cushion {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.fc .fc-day-today {
+  background-color: #fef3c7 !important;
+}
+
+.fc .fc-timegrid-slot {
+  height: 2.5rem;
+}
+
+.fc .fc-event {
+  border-radius: 0.375rem;
+  border-width: 2px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.fc .fc-event:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.fc .fc-timegrid-event .fc-event-main {
+  padding: 2px 4px;
+}
+
+.fc .fc-now-indicator-line {
+  border-color: #ef4444;
+  border-width: 2px;
+}
+
+.fc .fc-now-indicator-arrow {
+  border-color: #ef4444;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #e5e7eb;
+}
+
+.fc .fc-scrollgrid {
+  border-color: #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
 /* Ensure your body or html has a dark background if not already set, e.g.: */
 /* body { background-color: #0c0c0d; } */
 /* This is similar to neutral-950 */

@@ -3,23 +3,30 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000
 interface Equipment {
   id: number;
   name: string;
+  category?: string;
   type: 'machine' | 'vehicle' | 'computer' | 'other';
   owner_department?: string;
   owner_employee_id?: number;
+  technician_id?: number;
   location?: string;
   serial_no?: string;
   vendor?: string;
   warranty_start?: string;
   warranty_end?: string;
+  assigned_date?: string;
+  work_center_id?: number;
+  company?: string;
   health_percent: number;
   attachments_metadata?: string;
   created_at: string;
   updated_at: string;
   owner_name?: string;
   owner_email?: string;
+  technician_name?: string;
+  work_center_name?: string;
 }
 
-interface EquipmentFilters {
+export interface EquipmentFilters {
   type?: string;
   search?: string;
   health_threshold?: number;
@@ -32,12 +39,14 @@ interface EquipmentStats {
 }
 
 const getAuthHeaders = () => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem('access_token');
   return {
     'Content-Type': 'application/json',
     'Authorization': token ? `Bearer ${token}` : ''
   };
 };
+
+export type { Equipment };
 
 export const equipmentService = {
   // Get all equipment with optional filters

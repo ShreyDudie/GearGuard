@@ -103,7 +103,7 @@ export const Dashboard: React.FC = () => {
   // Filter requests based on search query
   const filteredRequests = requests.filter(request =>
     Object.values(request).some(value =>
-      value.toLowerCase().includes(searchQuery.toLowerCase())
+      value != null && String(value).toLowerCase().includes(searchQuery.toLowerCase())
     )
   );
 
@@ -175,8 +175,10 @@ export const Dashboard: React.FC = () => {
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="w-full justify-start bg-white border border-gray-200">
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-              <TabsTrigger value="calendar">Maintenance Calendar</TabsTrigger>
-              <TabsTrigger value="equipment">Equipment</TabsTrigger>
+              <TabsTrigger value="requests" onClick={() => navigate('/requests')}>Maintenance Requests</TabsTrigger>
+              <TabsTrigger value="work-centers" onClick={() => navigate('/work-centers')}>Work Centers</TabsTrigger>
+              <TabsTrigger value="equipment" onClick={() => navigate('/equipment')}>Equipment</TabsTrigger>
+              <TabsTrigger value="calendar" onClick={() => navigate('/calendar')}>Calendar</TabsTrigger>
               <TabsTrigger value="reporting">Reporting</TabsTrigger>
               <TabsTrigger value="teams">Teams</TabsTrigger>
             </TabsList>
