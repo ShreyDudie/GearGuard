@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { authService } from '@/lib/auth';
+import { mockAuthService } from '@/services/mockAuth';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -21,13 +21,14 @@ export const LoginPage: React.FC = () => {
     console.log('Attempting login with:', { email, password: '***' });
 
     try {
-      const response = await authService.login({ email, password });
-      console.log('Login successful:', response);
-      // Use window.location to force a full page reload
-      window.location.href = '/app';
+      await mockAuthService.login({ email, password });
+      console.log('Login successful');
+      // Redirect to dashboard
+      window.location.href = '/dashboard';
     } catch (err) {
       console.error('Login error:', err);
-      setError(err instanceof Error ? err.message : 'Invalid email or password. Please try again.');
+      // Display exact error message from mockAuth ("Account not exist" or "Invalid Password")
+      setError(err instanceof Error ? err.message : 'Login failed');
       setIsLoading(false);
     }
   };
@@ -47,10 +48,11 @@ export const LoginPage: React.FC = () => {
             <Link to="/" className="flex items-center space-x-2">
               <div className="w-9 h-9 bg-green-400 rounded-xl border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                 <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <span className="text-xl font-bold text-gray-900">Pramana.ai</span>
+              <span className="text-xl font-bold text-gray-900">GearGuard</span>
             </Link>
           </div>
         </div>
@@ -79,7 +81,7 @@ export const LoginPage: React.FC = () => {
                 </svg>
               </motion.div>
               <h1 className="text-3xl font-black text-gray-900 mb-2">Welcome Back</h1>
-              <p className="text-gray-600">Sign in to continue your research</p>
+              <p className="text-gray-600">Sign in to manage your equipment</p>
             </div>
 
             {/* Error Message */}

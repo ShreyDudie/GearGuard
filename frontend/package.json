@@ -1,10 +1,10 @@
 {
-  "name": "pramana-ai-frontend",
-  "description": "Pramana.ai - Master biomedical evidence. Without the silos.",
+  "name": "gearguard-frontend",
+  "description": "GearGuard - Track assets. Fix faster. Zero downtime surprises.",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "author": "Team GitGonewild",
+  "author": "Team Innov 8",
   "license": "Apache-2.0",
   "homepage": "https://github.com/N1KH1LT0X1N/Pharma-Agent",
   "repository": {
@@ -22,6 +22,7 @@
     "@langchain/core": "^0.3.55",
     "@langchain/langgraph-sdk": "^0.0.74",
     "@radix-ui/react-collapsible": "^1.1.11",
+    "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-scroll-area": "^1.2.8",
     "@radix-ui/react-select": "^2.2.4",
     "@radix-ui/react-separator": "^1.1.7",
