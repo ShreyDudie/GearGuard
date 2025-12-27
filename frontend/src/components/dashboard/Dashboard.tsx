@@ -10,11 +10,15 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NeoCard, NeoCardIcon, NeoCardTitle, NeoCardDescription } from '@/components/ui/neo-card';
+import { NeoButton } from '@/components/ui/neo-button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { NewRequestModal } from '@/components/dashboard/NewRequestModal';
 import { mockAuthService } from '@/services/mockAuth';
+import { equipmentService } from '@/services/equipmentService';
+import { requestsService } from '@/services/requestsService';
 import { useNavigate } from 'react-router-dom';
 
 // Mock data interface
@@ -50,28 +54,46 @@ export const Dashboard: React.FC = () => {
   const [isNewRequestOpen, setIsNewRequestOpen] = useState(false);
   const [requests, setRequests] = useState<MaintenanceRequest[]>([]);
   const [currentUser, setCurrentUser] = useState<any>(null);
+  const [criticalEquipmentCount, setCriticalEquipmentCount] = useState(0);
+  const [loading, setLoading] = useState(true);
 
-  // Load data from localStorage on mount
+  // Load data on mount
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
+    const loadData = async () => {
       try {
-        setRequests(JSON.parse(stored));
-      } catch {
-        setRequests(initialMockData);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialMockData));
-      }
-    } else {
-      setRequests(initialMockData);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialMockData));
-    }
+        // Get current user
+        const user = mockAuthService.getCurrentUser();
+        setCurrentUser(user);
 
-    // Get current user
-    const user = mockAuthService.getCurrentUser();
-    setCurrentUser(user);
+        // Fetch equipment stats for critical equipment KPI
+        const stats = await equipmentService.getEquipmentStats();
+        setCriticalEquipmentCount(stats.critical);
+
+        // Fetch maintenance requests
+        const fetchedRequests = await requestsService.getAllRequests();
+        setRequests(fetchedRequests as any);
+      } catch (error) {
+        console.error('Failed to load dashboard data:', error);
+        // Fallback to localStorage for requests
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            setRequests(JSON.parse(stored));
+          } catch {
+            setRequests(initialMockData);
+          }
+        } else {
+          setRequests(initialMockData);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
   }, []);
 
-  // Save data to localStorage whenever it changes
+  // Save data to localStorage whenever it changes (backup)
   useEffect(() => {
     if (requests.length > 0) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
@@ -86,9 +108,8 @@ export const Dashboard: React.FC = () => {
   );
 
   // Calculate KPIs
-  const criticalEquipment = 5;
   const technicianUtilization = 85;
-  const openRequests = filteredRequests.length;
+  const openRequests = filteredRequests.filter(r => r.stage !== 'closed' && r.stage !== 'resolved').length;
   const overdueRequests = 3;
 
   const handleNewRequest = (request: Omit<MaintenanceRequest, 'id'>) => {
@@ -164,13 +185,14 @@ export const Dashboard: React.FC = () => {
 
         {/* Action Bar */}
         <div className="flex flex-col sm:flex-row gap-4 mb-8">
-          <Button
+          <NeoButton
             onClick={() => setIsNewRequestOpen(true)}
-            className="bg-green-400 text-black hover:bg-green-500 border-2 border-black shadow-brutal-sm transition-all hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+            variant="default"
+            size="lg"
           >
-            <Plus className="h-4 w-4" />
-            New
-          </Button>
+            <Plus className="h-5 w-5" />
+            New Request
+          </NeoButton>
 
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -179,7 +201,7 @@ export const Dashboard: React.FC = () => {
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 bg-white border-gray-300"
+              className="pl-10 bg-white border-2 border-gray-300 rounded-xl"
             />
           </div>
         </div>
@@ -192,18 +214,16 @@ export const Dashboard: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <Card className="bg-white border-2 border-red-500">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-red-600">
-                  <AlertTriangle className="h-5 w-5" />
-                  Critical Equipment
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-gray-900">{criticalEquipment} Units</div>
-                <CardDescription className="mt-2">Health &lt; 30%</CardDescription>
-              </CardContent>
-            </Card>
+            <NeoCard variant="red">
+              <NeoCardIcon>
+                <AlertTriangle className="h-6 w-6 text-red-600" />
+              </NeoCardIcon>
+              <NeoCardTitle>Critical Equipment</NeoCardTitle>
+              <div className="text-4xl font-black text-gray-900 mb-2">
+                {loading ? '...' : `${criticalEquipmentCount} Units`}
+              </div>
+              <NeoCardDescription>Health &lt; 30%</NeoCardDescription>
+            </NeoCard>
           </motion.div>
 
           {/* Technician Load Card */}
@@ -212,18 +232,14 @@ export const Dashboard: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <Card className="bg-white border-2 border-blue-500">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-blue-600">
-                  <Users className="h-5 w-5" />
-                  Technician Load
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-gray-900">{technicianUtilization}% Utilized</div>
-                <CardDescription className="mt-2">Assign Carefully</CardDescription>
-              </CardContent>
-            </Card>
+            <NeoCard variant="blue">
+              <NeoCardIcon>
+                <Users className="h-6 w-6 text-blue-600" />
+              </NeoCardIcon>
+              <NeoCardTitle>Technician Load</NeoCardTitle>
+              <div className="text-4xl font-black text-gray-900 mb-2">{technicianUtilization}%</div>
+              <NeoCardDescription>Utilized - Assign Carefully</NeoCardDescription>
+            </NeoCard>
           </motion.div>
 
           {/* Open Requests Card */}
@@ -232,18 +248,14 @@ export const Dashboard: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <Card className="bg-white border-2 border-green-500">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-green-600">
-                  <ClipboardList className="h-5 w-5" />
-                  Open Requests
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-gray-900">{openRequests} Pending</div>
-                <CardDescription className="mt-2 text-red-600">{overdueRequests} Overdue</CardDescription>
-              </CardContent>
-            </Card>
+            <NeoCard variant="green">
+              <NeoCardIcon>
+                <ClipboardList className="h-6 w-6 text-green-600" />
+              </NeoCardIcon>
+              <NeoCardTitle>Open Requests</NeoCardTitle>
+              <div className="text-4xl font-black text-gray-900 mb-2">{openRequests}</div>
+              <NeoCardDescription className="text-red-600 font-bold">{overdueRequests} Overdue</NeoCardDescription>
+            </NeoCard>
           </motion.div>
         </div>
 

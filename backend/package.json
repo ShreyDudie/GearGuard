@@ -1,0 +1,25 @@
+{
+  "name": "gearguard-backend",
+  "version": "1.0.0",
+  "description": "GearGuard Backend API with SQLite and JWT Authentication",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["express", "sqlite", "jwt", "authentication"],
+  "author": "Team Innov 8",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

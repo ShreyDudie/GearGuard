@@ -8,6 +8,7 @@ import {
   DialogTitle 
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { NeoButton } from '@/components/ui/neo-button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -185,12 +186,12 @@ export const NewRequestModal: React.FC<NewRequestModalProps> = ({
             >
               Cancel
             </Button>
-            <Button
+            <NeoButton
               type="submit"
-              className="bg-green-400 text-black hover:bg-green-500 border-2 border-black"
+              variant="default"
             >
               Create Request
-            </Button>
+            </NeoButton>
           </DialogFooter>
         </form>
       </DialogContent>

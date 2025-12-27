@@ -1,88 +1,101 @@
-// Mock Authentication Service using localStorage
-// This simulates a backend auth system for development
+// Authentication Service - API integration with backend
+// This service handles all authentication-related API calls
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
 export interface UserRecord {
   id: number;
   name: string;
   email: string;
-  password: string; // In real app, this would be hashed
-  createdAt: string;
+  created_at?: string;
 }
 
-const STORAGE_KEY = 'gearguard_users';
+interface AuthResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    access_token: string;
+    token_type: string;
+    user: UserRecord & { is_active?: boolean };
+  };
+}
+
+interface RegisterResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    user: UserRecord;
+    access_token: string;
+    token_type: string;
+  };
+}
+
 const CURRENT_USER_KEY = 'gearguard_current_user';
-
-function loadUsers(): UserRecord[] {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return [];
-  try {
-    return JSON.parse(raw) as UserRecord[];
-  } catch {
-    return [];
-  }
-}
-
-function saveUsers(users: UserRecord[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
-}
 
 export const mockAuthService = {
   // Register a new user
   async register({ name, email, password }: { name: string; email: string; password: string }) {
-    const users = loadUsers();
-    
-    // Check for duplicate email
-    const exists = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (exists) {
-      throw new Error('Email already exists');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data: RegisterResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Registration failed');
+      }
+
+      // Store token and user data
+      if (data.data) {
+        localStorage.setItem('access_token', data.data.access_token);
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.data.user));
+      }
+
+      return data.data;
+    } catch (error) {
+      console.error('Registration error:', error);
+      throw error;
     }
-
-    // Create new user
-    const user: UserRecord = {
-      id: Date.now(),
-      name,
-      email,
-      password, // In real app, hash this
-      createdAt: new Date().toISOString(),
-    };
-
-    users.push(user);
-    saveUsers(users);
-    
-    return { user: { id: user.id, email: user.email, name: user.name } };
   },
 
   // Login with email and password
   async login({ email, password }: { email: string; password: string }) {
-    const users = loadUsers();
-    
-    // Check if email exists
-    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (!user) {
-      // Exact error message as specified
-      throw new Error('Account not exist');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data: AuthResponse = await response.json();
+
+      if (!response.ok) {
+        // Return exact error messages from backend: "Account not exist" or "Invalid Password"
+        throw new Error(data.message || 'Login failed');
+      }
+
+      // Store token and user data
+      if (data.data) {
+        localStorage.setItem('access_token', data.data.access_token);
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ 
+          id: data.data.user.id, 
+          email: data.data.user.email, 
+          name: data.data.user.name 
+        }));
+      }
+
+      return data.data;
+    } catch (error) {
+      console.error('Login error:', error);
+      throw error;
     }
-
-    // Check password match
-    if (user.password !== password) {
-      // Exact error message as specified
-      throw new Error('Invalid Password');
-    }
-
-    // Simulate token
-    const token = `mock-token-${user.id}`;
-    localStorage.setItem('access_token', token);
-    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ 
-      id: user.id, 
-      email: user.email, 
-      name: user.name 
-    }));
-
-    return { 
-      access_token: token, 
-      token_type: 'bearer',
-      user: { id: user.id, email: user.email, name: user.name, is_active: true, created_at: user.createdAt } 
-    };
   },
 
   // Logout
@@ -105,10 +118,47 @@ export const mockAuthService = {
     } catch {
       return null;
     }
+  },
+
+  // Get current user from API (with token verification)
+  async getCurrentUserFromAPI() {
+    try {
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        throw new Error('No access token');
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to get user data');
+      }
+
+      // Update stored user data
+      if (data.data) {
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.data));
+      }
+
+      return data.data;
+    } catch (error) {
+      console.error('Get current user error:', error);
+      // If token is invalid, clear storage
+      this.logout();
+      throw error;
+    }
   }
 };
 
 export default mockAuthService;
+
 
 // Named export for convenience (pages import `mockAuth`)
 export const mockAuth = mockAuthService;
