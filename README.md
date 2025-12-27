@@ -418,14 +418,6 @@ Visual scheduling for preventive maintenance tasks.
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📄 License
-
-Apache-2.0
-
-## 👥 Team
-
-Team Innov 8
-
 ---
 
 **Built with ❤️ using React, TypeScript, Node.js, and SQLite**
