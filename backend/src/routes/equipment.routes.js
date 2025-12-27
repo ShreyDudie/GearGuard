@@ -7,7 +7,8 @@ const {
   createEquipment,
   updateEquipment,
   deleteEquipment,
-  getEquipmentStats
+  getEquipmentStats,
+  scrapEquipment
 } = require('../controllers/equipment.controller');
 
 // All routes require authentication
@@ -27,6 +28,9 @@ router.post('/', createEquipment);
 
 // PUT /api/equipment/:id - Update equipment
 router.put('/:id', updateEquipment);
+
+// POST /api/equipment/:id/scrap - Mark equipment as scrapped
+router.post('/:id/scrap', scrapEquipment);
 
 // DELETE /api/equipment/:id - Delete equipment
 router.delete('/:id', deleteEquipment);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, Search, Trash2, Eye } from 'lucide-react';
+import { Plus, Search, Trash2, Eye, LayoutGrid } from 'lucide-react';
 import { NeoButton } from '@/components/ui/neo-button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -112,14 +112,25 @@ export const RequestsList: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-3xl font-black text-gray-900">Maintenance Requests</h1>
-            <NeoButton
-              onClick={() => navigate('/requests/new')}
-              className="gap-2"
-              size="lg"
-            >
-              <Plus className="h-5 w-5" />
-              New Request
-            </NeoButton>
+            <div className="flex gap-3">
+              <NeoButton
+                onClick={() => navigate('/requests/kanban')}
+                variant="outline"
+                className="gap-2"
+                size="lg"
+              >
+                <LayoutGrid className="h-5 w-5" />
+                Kanban Board
+              </NeoButton>
+              <NeoButton
+                onClick={() => navigate('/requests/new')}
+                className="gap-2"
+                size="lg"
+              >
+                <Plus className="h-5 w-5" />
+                New Request
+              </NeoButton>
+            </div>
           </div>
 
           {/* Search and Filters */}

@@ -176,6 +176,7 @@ export const Dashboard: React.FC = () => {
             <TabsList className="w-full justify-start bg-white border border-gray-200">
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="requests" onClick={() => navigate('/requests')}>Maintenance Requests</TabsTrigger>
+              <TabsTrigger value="kanban" onClick={() => navigate('/requests/kanban')}>Kanban Board</TabsTrigger>
               <TabsTrigger value="work-centers" onClick={() => navigate('/work-centers')}>Work Centers</TabsTrigger>
               <TabsTrigger value="equipment" onClick={() => navigate('/equipment')}>Equipment</TabsTrigger>
               <TabsTrigger value="calendar" onClick={() => navigate('/calendar')}>Calendar</TabsTrigger>

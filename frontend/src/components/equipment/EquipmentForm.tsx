@@ -3,9 +3,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { equipmentService } from '@/services/equipmentService';
 import { workCentersService } from '@/services/workCentersService';
+import { requestsService } from '@/services/requestsService';
 import { NeoCard } from '@/components/ui/neo-card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
 import {
   Select,
   SelectContent,
@@ -13,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { ArrowLeft, AlertCircle, CheckCircle } from 'lucide-react';
+import { ArrowLeft, AlertCircle, CheckCircle, Wrench } from 'lucide-react';
 
 interface WorkCenter {
   id: number;
@@ -50,11 +52,14 @@ export default function EquipmentForm() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [workCenters, setWorkCenters] = useState<WorkCenter[]>([]);
+  const [relatedRequests, setRelatedRequests] = useState<any[]>([]);
+  const [showRequests, setShowRequests] = useState(false);
 
   useEffect(() => {
     loadWorkCenters();
     if (isEdit) {
       loadEquipment();
+      loadRelatedRequests();
     }
   }, [id]);
 
@@ -64,6 +69,19 @@ export default function EquipmentForm() {
       setWorkCenters(data);
     } catch (err) {
       console.error('Failed to load work centers:', err);
+    }
+  }
+
+  async function loadRelatedRequests() {
+    if (!id) return;
+    try {
+      const allRequests = await requestsService.getAllRequests();
+      const filtered = allRequests.filter(
+        (req: any) => req.equipment_id === parseInt(id)
+      );
+      setRelatedRequests(filtered);
+    } catch (err) {
+      console.error('Failed to load related requests:', err);
     }
   }
 
@@ -157,21 +175,92 @@ export default function EquipmentForm() {
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <button
-          onClick={() => navigate('/equipment')}
-          className="p-2 hover:bg-gray-200 rounded-lg border-2 border-black transition"
-          title="Back"
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <div>
-          <h1 className="text-4xl font-bold">{isEdit ? 'Edit Equipment' : 'New Equipment'}</h1>
-          <p className="text-gray-600 mt-1">
-            {isEdit ? 'Update equipment details' : 'Create a new equipment item'}
-          </p>
+      <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => navigate('/equipment')}
+            className="p-2 hover:bg-gray-200 rounded-lg border-2 border-black transition"
+            title="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <div>
+            <h1 className="text-4xl font-bold">{isEdit ? 'Edit Equipment' : 'New Equipment'}</h1>
+            <p className="text-gray-600 mt-1">
+              {isEdit ? 'Update equipment details' : 'Create a new equipment item'}
+            </p>
+          </div>
         </div>
+
+        {/* Maintenance Button (only in edit mode) */}
+        {isEdit && (
+          <button
+            onClick={() => setShowRequests(!showRequests)}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-300 border-4 border-black rounded-lg hover:shadow-brutal font-bold transition-all hover:-translate-y-1"
+          >
+            <Wrench size={20} />
+            Maintenance
+            {relatedRequests.length > 0 && (
+              <Badge className="bg-red-500 text-white border-2 border-black">
+                {relatedRequests.length}
+              </Badge>
+            )}
+          </button>
+        )}
       </div>
+
+      {/* Related Requests Panel */}
+      {showRequests && isEdit && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <NeoCard variant="blue">
+            <h3 className="text-xl font-bold mb-4">Maintenance Requests for this Equipment</h3>
+            {relatedRequests.length === 0 ? (
+              <p className="text-gray-500 mb-4">No maintenance requests found for this equipment</p>
+            ) : (
+              <div className="space-y-2 mb-4">
+                {relatedRequests.map((req: any) => (
+                  <div
+                    key={req.id}
+                    onClick={() => navigate(`/requests/${req.id}`)}
+                    className="p-3 bg-white border-2 border-black rounded-lg cursor-pointer hover:shadow-brutal transition-all hover:-translate-y-1"
+                  >
+                    <div className="flex justify-between items-start gap-2">
+                      <div className="flex-1">
+                        <p className="font-bold">{req.subject}</p>
+                        <p className="text-sm text-gray-600 mt-1">
+                          Status: <span className="font-semibold">{req.status}</span>
+                          {req.scheduled_date && (
+                            <> • Scheduled: {new Date(req.scheduled_date).toLocaleDateString()}</>
+                          )}
+                        </p>
+                      </div>
+                      <Badge className={
+                        req.priority === 'critical' ? 'bg-red-200' :
+                        req.priority === 'high' ? 'bg-orange-200' :
+                        req.priority === 'medium' ? 'bg-yellow-200' :
+                        'bg-green-200'
+                      }>
+                        {req.priority}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <Button
+              onClick={() => navigate('/requests/new')}
+              className="w-full bg-green-300 border-4 border-black hover:shadow-brutal font-bold"
+            >
+              + Create New Maintenance Request
+            </Button>
+          </NeoCard>
+        </motion.div>
+      )}
 
       {/* Error Message */}
       {error && (

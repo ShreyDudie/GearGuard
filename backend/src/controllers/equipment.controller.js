@@ -400,11 +400,54 @@ async function getEquipmentStats(req, res) {
   }
 }
 
+/**
+ * Scrap equipment (mark as unusable)
+ */
+async function scrapEquipment(req, res) {
+  try {
+    const { id } = req.params;
+    const { reason } = req.body;
+
+    // Check if equipment exists
+    const equipment = await getOne('SELECT * FROM equipment WHERE id = ?', [id]);
+    if (!equipment) {
+      return res.status(404).json({
+        success: false,
+        message: 'Equipment not found'
+      });
+    }
+
+    // Mark equipment as scrapped
+    await runQuery(
+      `UPDATE equipment 
+       SET is_scrapped = 1, 
+           scrapped_date = CURRENT_TIMESTAMP, 
+           scrapped_reason = ?,
+           health_percent = 0,
+           updated_at = CURRENT_TIMESTAMP
+       WHERE id = ?`,
+      [reason || 'Equipment scrapped due to maintenance request', id]
+    );
+
+    res.json({
+      success: true,
+      message: 'Equipment marked as scrapped successfully'
+    });
+  } catch (error) {
+    console.error('Scrap equipment error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to scrap equipment'
+    });
+  }
+}
+
 module.exports = {
   getAllEquipment,
   getEquipmentById,
   createEquipment,
   updateEquipment,
   deleteEquipment,
-  getEquipmentStats
+  getEquipmentStats,
+  scrapEquipment
 };

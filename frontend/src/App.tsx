@@ -3,7 +3,7 @@ import { LandingPage } from '@/components/landing';
 import { LoginPage, RegisterPage, ForgotPasswordPage } from '@/components/auth';
 import { ProtectedRoute, PublicRoute } from '@/components/auth/ProtectedRoute';
 import { Dashboard } from '@/components/dashboard';
-import { RequestsList, RequestForm } from '@/components/requests';
+import { RequestsList, RequestForm, RequestsKanban } from '@/components/requests';
 import { WorkCentersList, WorkCenterForm } from '@/components/workcenters';
 import { EquipmentList, EquipmentForm } from '@/components/equipment';
 import { MaintenanceCalendar } from '@/components/calendar';
@@ -42,6 +42,14 @@ export default function App() {
                 element={
                     <ProtectedRoute>
                         <RequestsList />
+                    </ProtectedRoute>
+                } 
+            />
+            <Route 
+                path="/requests/kanban" 
+                element={
+                    <ProtectedRoute>
+                        <RequestsKanban />
                     </ProtectedRoute>
                 } 
             />

@@ -173,4 +173,21 @@ export const equipmentService = {
       throw error;
     }
   },
+
+  // Mark equipment as scrapped
+  async scrapEquipment(id: number, reason?: string): Promise<void> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/equipment/${id}/scrap`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ reason }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Failed to scrap equipment');
+    } catch (error) {
+      console.error('Scrap equipment error:', error);
+      throw error;
+    }
+  },
 };
