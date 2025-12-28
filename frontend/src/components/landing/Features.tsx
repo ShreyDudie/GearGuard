@@ -9,8 +9,8 @@ export const Features: React.FC = () => {
         }}>
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
                 <div className="text-center mb-16">
-                    <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">MAINTENANCE TRACKING PLATFORM</p>
-                    <h2 className="text-5xl font-black text-gray-900">Everything you need for maintenance management</h2>
+                    <p className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">WASTE TRACKING PLATFORM</p>
+                    <h2 className="text-5xl font-black text-gray-900">Everything you need for waste tracking</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -21,27 +21,27 @@ export const Features: React.FC = () => {
                             </svg>
                         </div>
 
-                        <h3 className="text-2xl font-black text-gray-900 mb-4">Equipment Database</h3>
-                        <p className="text-gray-800 mb-6 leading-relaxed">Store every machine/vehicle/computer with owner, location, warranty, serial no, vendor, and attachments.</p>
+                        <h3 className="text-2xl font-black text-gray-900 mb-4">Central Waste Hotspot Registry</h3>
+                        <p className="text-gray-800 mb-6 leading-relaxed">Store all waste reports with images, location, severity, and status.</p>
 
                         <div className="space-y-3">
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Ownership by Department/Employee</span>
+                                <span className="text-sm font-bold text-gray-900">Unified database</span>
                             </div>
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Warranty & Serial Tracking</span>
+                                <span className="text-sm font-bold text-gray-900">Historical tracking</span>
                             </div>
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Central Asset Registry</span>
+                                <span className="text-sm font-bold text-gray-900">Easy monitoring</span>
                             </div>
                         </div>
                     </div>
@@ -57,8 +57,8 @@ export const Features: React.FC = () => {
                             </svg>
                         </div>
 
-                        <h3 className="text-2xl font-black text-gray-900 mb-4">Maintenance Teams</h3>
-                        <p className="text-gray-800 mb-6 leading-relaxed">Create specialized teams (Mechanics, Electricians, IT Support). Only team members can pick assigned requests.</p>
+                        <h3 className="text-2xl font-black text-gray-900 mb-4">Cleanup Teams Management</h3>
+                        <p className="text-gray-800 mb-6 leading-relaxed">Create specialized waste management teams (Sanitation, Recycling, Hazardous Waste). Only assigned members can handle reports.</p>
 
                         <div className="space-y-3">
                             <div className="flex items-center space-x-2">
@@ -89,27 +89,27 @@ export const Features: React.FC = () => {
                             </svg>
                         </div>
 
-                        <h3 className="text-2xl font-black text-gray-900 mb-4">Maintenance Requests Workflow</h3>
-                        <p className="text-gray-800 mb-6 leading-relaxed">Log breakdowns and preventive tasks with subject, equipment, scheduled date, and expected duration.</p>
+                        <h3 className="text-2xl font-black text-gray-900 mb-4">Waste Resolution Workflow</h3>
+                        <p className="text-gray-800 mb-6 leading-relaxed">Log urgent and routine cleanups with scheduling and status tracking.</p>
 
                         <div className="space-y-3">
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Breakdown & Routine</span>
+                                <span className="text-sm font-bold text-gray-900">Breakdown & routine tasks</span>
                             </div>
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Status Tracking</span>
+                                <span className="text-sm font-bold text-gray-900">Scheduled cleanup dates</span>
                             </div>
                             <div className="flex items-center space-x-2">
                                 <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span className="text-sm font-bold text-gray-900">Time Logging</span>
+                                <span className="text-sm font-bold text-gray-900">Time logging and accountability</span>
                             </div>
                         </div>
                     </div>

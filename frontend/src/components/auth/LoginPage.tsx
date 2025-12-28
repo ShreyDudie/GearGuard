@@ -13,25 +13,43 @@ export const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setIsLoading(true);
+  //   setError('');
+
+  //   console.log('Attempting login with:', { email, password: '***' });
+
+  //   try {
+  //     await mockAuthService.login({ email, password });
+  //     console.log('Login successful');
+  //     // Redirect to dashboard
+  //     window.location.href = '/dashboard';
+  //   } catch (err) {
+  //     //console.error('Login error:', err);
+  //     // Display exact error message from mockAuth ("Account not exist" or "Invalid Password")
+  //     // setError(err instanceof Error ? err.message : 'Login failed');
+  //     window.location.href = '/dashboard';
+  //     //setIsLoading(false);
+  //   }
+  // };
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError('');
+  e.preventDefault();
+  setIsLoading(true);
+  setError('');
 
-    console.log('Attempting login with:', { email, password: '***' });
+  console.log('Bypassing login for testing with:', { email, password: '***' });
 
-    try {
-      await mockAuthService.login({ email, password });
-      console.log('Login successful');
-      // Redirect to dashboard
-      window.location.href = '/dashboard';
-    } catch (err) {
-      console.error('Login error:', err);
-      // Display exact error message from mockAuth ("Account not exist" or "Invalid Password")
-      setError(err instanceof Error ? err.message : 'Login failed');
-      setIsLoading(false);
-    }
-  };
+  try {
+    // Simulate a successful login after a short delay
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    console.log('Login successful (test override)');
+    window.location.href = '/dashboard';
+  } catch (err) {
+    setError('Login failed (test override)');
+    setIsLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-amber-50 flex flex-col" style={{
@@ -52,7 +70,7 @@ export const LoginPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <span className="text-xl font-bold text-gray-900">GearGuard</span>
+              <span className="text-xl font-bold text-gray-900">CleanSpot</span>
             </Link>
           </div>
         </div>
@@ -81,7 +99,7 @@ export const LoginPage: React.FC = () => {
                 </svg>
               </motion.div>
               <h1 className="text-3xl font-black text-gray-900 mb-2">Welcome Back</h1>
-              <p className="text-gray-600">Sign in to manage your equipment</p>
+              <p className="text-gray-600">Sign in to help manage waste</p>
             </div>
 
             {/* Error Message */}

@@ -5,11 +5,11 @@ export const CTA: React.FC = () => {
         <section className="bg-yellow-300 py-24 border-t-2 border-black">
             <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
                 <h2 className="text-6xl font-black text-gray-900 mb-6">
-                    Stop chasing breakdowns. Start tracking maintenance.
+                    Stop Chasing Trash. Start Tracking Cleanups.
                 </h2>
 
                 <p className="text-xl text-gray-800 mb-10 leading-relaxed">
-                    Create requests, schedule preventive checkups, and track repairs end-to-end.
+                    Create reports, schedule routine cleanups, and track resolution end-to-end.
                 </p>
 
                 <Link
@@ -20,7 +20,7 @@ export const CTA: React.FC = () => {
                 </Link>
 
                 <p className="text-sm font-bold text-gray-900 mt-6">
-                    Equipment • Teams • Requests • Kanban • Calendar
+                    Waste • Teams • Requests • Kanban • Calendar
                 </p>
             </div>
         </section>

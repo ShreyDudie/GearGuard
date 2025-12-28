@@ -10,11 +10,11 @@ export const Portfolio: React.FC = () => {
             <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <div>
-                        <p className="text-sm font-bold text-gray-600 uppercase tracking-widest mb-4">MAINTENANCE DASHBOARD</p>
-                        <h2 className="text-5xl font-black text-gray-900 mb-6">All your maintenance. One Dashboard.</h2>
+                        <p className="text-sm font-bold text-gray-600 uppercase tracking-widest mb-4">WASTE DASHBOARD</p>
+                        <h2 className="text-5xl font-black text-gray-900 mb-6">All your waste reports. One Dashboard.</h2>
 
                         <p className="text-lg text-gray-700 mb-8 leading-relaxed">
-                            Stop tracking maintenance in spreadsheets. Visualize requests, teams, and equipment status with drag-and-drop Kanban, Calendar views, and detailed reports.
+                           Stop tracking reports in spreadsheets. Visualize hotspots, cleanup teams, and report status with drag-and-drop Kanban, Calendar views, and detailed analytics.
                         </p>
 
                         <div className="space-y-4 mb-8">
@@ -65,7 +65,7 @@ export const Portfolio: React.FC = () => {
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-sm font-bold text-yellow-600">12 items</p>
+                                        <p className="text-sm font-bold text-yellow-600">12 tasks</p>
                                     </div>
                                 </div>
 
@@ -76,17 +76,17 @@ export const Portfolio: React.FC = () => {
                                         </div>
                                         <div>
                                             <p className="text-base font-bold text-gray-900">In Progress</p>
-                                            <p className="text-sm text-gray-500">Active repairs</p>
+                                            <p className="text-sm text-gray-500">Active cleanups</p>
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-sm font-bold text-blue-600">8 items</p>
+                                        <p className="text-sm font-bold text-blue-600">8 spots</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="flex items-center justify-between pt-4 border-t-2 border-gray-300">
-                                <span className="text-base font-bold text-gray-600">Columns: New / In Progress / Repaired / Scrap</span>
+                                <span className="text-base font-bold text-gray-600">Columns: New / In Progress / Scheduled / Resolved</span>
                             </div>
                         </div>
                     </div>

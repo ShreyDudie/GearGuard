@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </div>
-                        <span className="text-xl font-bold text-gray-900">GearGuard</span>
+                        <span className="text-xl font-bold text-gray-900">CleanSpot</span>
                     </div>
 
                     <div className="flex items-center space-x-8">
@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
                     </div>
 
                     <div className="text-sm text-gray-600">
-                        © 2025 GearGuard. Made by Team <span className="font-bold text-gray-900">Innov 8</span>.
+                        © 2025 CleanSpot. Made by Team <span className="font-bold text-gray-900">SideQuest</span>.
                     </div>
                 </div>
             </div>

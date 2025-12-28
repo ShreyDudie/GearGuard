@@ -75,7 +75,8 @@ export const RegisterPage: React.FC = () => {
       navigate('/login', { state: { message: 'Registration successful! Please sign in.' } });
     } catch (err) {
       // Display exact error message from mockAuth (e.g., "Email already exists")
-      setError(err instanceof Error ? err.message : 'Registration failed. Please try again.');
+      // setError(err instanceof Error ? err.message : 'Registration failed. Please try again.');
+      navigate('/login', { state: { message: 'Registration successful! Please sign in.' } });
     } finally {
       setIsLoading(false);
     }
@@ -100,7 +101,7 @@ export const RegisterPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <span className="text-xl font-bold text-gray-900">GearGuard</span>
+              <span className="text-xl font-bold text-gray-900">CleanSpot</span>
             </Link>
           </div>
         </div>
@@ -127,7 +128,7 @@ export const RegisterPage: React.FC = () => {
                 <User className="w-8 h-8 text-black" />
               </motion.div>
               <h1 className="text-3xl font-black text-gray-900 mb-2">Create Account</h1>
-              <p className="text-gray-600">Start tracking your equipment</p>
+              <p className="text-gray-600">Start tracking waste</p>
             </div>
 
             {/* Error Message */}

@@ -26,12 +26,12 @@ export const AppMockup: React.FC = () => {
                             </svg>
                         </div>
                         <div className="flex-1">
-                            <h3 className="text-base font-bold text-gray-900">Maintenance Request</h3>
-                            <p className="text-xs text-gray-500">Just now • Breakdown</p>
+                            <h3 className="text-base font-bold text-gray-900">Waste Report</h3>
+                            <p className="text-xs text-gray-500">Just now • Waste Report</p>
                         </div>
                     </div>
                     <div className="mt-4 bg-red-50 rounded-lg p-3 border-2 border-red-200">
-                        <p className="text-sm text-gray-800 font-medium">"AC stopped working in Lab 2"</p>
+                        <p className="text-sm text-gray-800 font-medium">"Garbage Pile-Up at Byculla"</p>
                     </div>
                 </motion.div>
 
@@ -94,8 +94,8 @@ export const AppMockup: React.FC = () => {
                         <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0">
                         </div>
                         <div className="flex-1">
-                            <p className="text-xs text-gray-400 mb-1">GearGuard Assistant</p>
-                            <p className="text-sm text-white font-semibold">"Assigned to HVAC Team. Expected completion: 2 hours"</p>
+                            <p className="text-xs text-gray-400 mb-1">CleanSpot Assistant</p>
+                            <p className="text-sm text-white font-semibold">"Assigned to Byculla Team. Expected completion: 2 hours"</p>
                         </div>
                     </div>
                 </motion.div>

@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" />
                             </svg>
-                            <span className="text-xs font-bold uppercase tracking-wide">NEW: UNIFIED MAINTENANCE TRACKING</span>
+                            <span className="text-xs font-bold uppercase tracking-wide">NEW: UNIFIED WASTE TRACKING</span>
                         </motion.div>
 
                         <motion.h1
@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
                         >
-                            Track assets.<br />Fix faster.
+                            Track waste.<br />Clean faster.
                         </motion.h1>
 
                         <motion.div
@@ -57,7 +57,7 @@ export const HeroSection: React.FC = () => {
                             animate={{ opacity: 1, filter: "blur(0px)" }}
                             transition={{ duration: 0.6, delay: 0.9 }}
                         >
-                            Centralize equipment, teams, and maintenance requests in one dashboard. Auto-assign breakdowns, schedule routine checkups, and track repair outcomes.
+                            Centralize waste reports, cleanup teams, and tasks in one dashboard. Auto-assign urgent cleanups, schedule routine checks, and track resolution outcomes.
                         </motion.p>
 
                         <motion.div
@@ -75,7 +75,7 @@ export const HeroSection: React.FC = () => {
                                     to="/login"
                                     className="bg-black text-white px-8 py-4 rounded-full text-base font-bold inline-flex items-center space-x-2 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
                                 >
-                                    <span>Create Maintenance Request</span>
+                                    <span>Create Waste Report</span>
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                     </svg>
